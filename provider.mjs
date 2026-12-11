@@ -17,12 +17,15 @@ function items(catalog) {
     }).map((item) => ({ ...item, ref: "cuytv-plugin-archive-audio/" + item.id }));
 }
 
+const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es");
+
 export const doors = {
     "home.getRows": (_params, catalog) => [{ id: "cuytv-plugin-archive-audio", title, items: items(catalog) }],
     "catalog.search": ({ query }, catalog) => {
         if (typeof query !== "string") throw new TypeError("La consulta debe ser texto");
-        const text = query.trim().toLocaleLowerCase("es");
+        const text = normalize(query.trim());
         return items(catalog).filter((item) => [item.title, ...item.genres]
-            .some((field) => typeof field === "string" && field.toLocaleLowerCase("es").includes(text)));
+            .some((field) => typeof field === "string" && normalize(field).includes(text)));
     }
 };
+

@@ -1,7 +1,7 @@
 {
   "id": "cuytv-plugin-archive-audio",
   "name": "Audio de archivo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "apiVersion": 35,
   "entry": "provider.mjs",
   "doors": [
